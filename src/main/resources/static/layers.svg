@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 510 210" fill="none">
+  <defs>
+    <linearGradient id="top" x1=".15" x2=".8" y1="0" y2=".9">
+      <stop stop-color="#ff9a4e"/><stop offset=".55" stop-color="#ff6c2b"/><stop offset="1" stop-color="#ff4b14"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#ff762b"/><stop offset=".46" stop-color="#ff7935"/><stop offset=".5" stop-color="#fb5419"/><stop offset=".54" stop-color="#e43e09"/><stop offset="1" stop-color="#ff5918"/>
+    </linearGradient>
+    <linearGradient id="silver">
+      <stop stop-color="#e7e9ed"/><stop offset=".46" stop-color="#f9f9f8"/><stop offset=".52" stop-color="#c6c8cd"/><stop offset="1" stop-color="#e8e9e9"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".2" y2="1">
+      <stop stop-color="#e6e7eb"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <radialGradient id="fade"><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".86" fill="#b2aca6"/>
+    </pattern>
+    <mask id="soft"><ellipse cx="256" cy="105" rx="256" ry="114" fill="url(#fade)"/></mask>
+    <filter id="shadow" x="-30%" width="160%" y="-35%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="plate" d="M-89-6 -12-44Q0-50 12-44L89-6Q101 0 89 6L12 44Q0 50-12 44L-89 6Q-101 0-89-6Z"/>
+    <path id="edge" d="M-95 0v8q0 3 6 6l77 38q12 6 24 0l77-38q6-3 6-6V0Z"/>
+    <g id="white">
+      <use xlink:href="#plate" y="13" fill="#35302f" opacity=".16" filter="url(#shadow)"/>
+      <use xlink:href="#edge" fill="url(#silver)" stroke="#bbbcc0"/>
+      <use xlink:href="#plate" fill="url(#face)" stroke="#cccdd1"/>
+      <use xlink:href="#plate" transform="scale(.97)" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g id="cube" stroke-linejoin="round" stroke-width="1">
+      <path d="m0-12 13 6v14L0 14l-13-6V-6Z" fill="url(#silver)"/>
+      <path d="m0-12 13 6L0 .5-13-6Z" fill="url(#face)"/>
+      <path d="M0 0v14"/>
+    </g>
+    <g id="orange">
+      <path d="m0-12 13 6v14L0 14l-13-6V-6Z" fill="url(#side)"/>
+      <path d="m0-12 13 6L0 .5-13-6Z" fill="#ff9d53"/>
+    </g>
+  </defs>
+  <path mask="url(#soft)" fill="url(#dots)" opacity=".65" d="M0 0h510v210H0z"/>
+  <g stroke="#b7b7b9" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round">
+    <path d="m42 134 81-41 50 25m-62-64 53 26 40-20m106 12 71-36 63 32m-107 54 49-25 81 40m-154 18 71 35 63-31M128 175l92-46"/>
+    <path d="M164 67v70m190-70v70M259 30v172"/>
+  </g>
+  <g stroke="#c4c6ca">
+    <use xlink:href="#cube" transform="translate(112 52) scale(.92)"/>
+    <use xlink:href="#cube" transform="translate(401 146) scale(1.04)"/>
+    <use xlink:href="#cube" transform="translate(445 68) scale(.48)"/>
+  </g>
+  <g fill="#ff6727">
+    <circle cx="42" cy="134" r="2.8"/><circle cx="466" cy="137" r="2.8"/><circle cx="384" cy="190" r="2"/>
+    <path d="M121 93l55 28m172-6 38-18 26 13" stroke="#ff692b" stroke-width="1.4" fill="none"/>
+    <use xlink:href="#orange" transform="translate(382 34) scale(.73)"/>
+    <use xlink:href="#orange" transform="translate(126 170) scale(.82)"/>
+    <use xlink:href="#orange" transform="translate(70 120) scale(.42)"/>
+  </g>
+  <g transform="translate(259 61)">
+    <use xlink:href="#white" y="74"/>
+    <use xlink:href="#white" y="37"/>
+    <use xlink:href="#plate" y="17" fill="#b3511c" opacity=".19" filter="url(#shadow)"/>
+    <use xlink:href="#edge" fill="url(#side)" stroke="#ee5015"/>
+    <use xlink:href="#plate" fill="url(#top)" stroke="#ff712f"/>
+    <use xlink:href="#plate" transform="scale(.978)" stroke="#ffbf84" stroke-opacity=".85"/>
+    <g transform="matrix(1 .49 -1 .49 0 -1)" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m-15-10-11 10 11 10M15-10 26 0 15 10M5-17-5 17"/>
+    </g>
+  </g>
+</svg>

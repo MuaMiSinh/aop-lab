@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>AOP Lab · Lập trình hướng lát cắt</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg?v=4">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="lab.js?v=4" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="compare" viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5m6 5H4m5 5-5-5 5-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></symbol>
+    <symbol id="books" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="8" y="4" width="5" height="16" rx="1"/><path d="M3 8h5m0 8h5m2-10 3-1 4 14-4 1z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="M10.2 4.8a2.1 2.1 0 0 1 3.6 0l7.5 13A2 2 0 0 1 19.6 21H4.4a2 2 0 0 1-1.7-3.2zM12 10v4m0 3h.01"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1.5-.8l13 8a1 1 0 0 1 0 1.6l-13 8A1 1 0 0 1 6 20z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 3v6h6m-6 0a9 9 0 1 1 1 8"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9.5a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="java" viewBox="0 0 24 24"><path d="M3 10h14v4a7 7 0 0 1-14 0zm14 0h1a3 3 0 1 1 0 6h-1M6 3c-2 2 2 2 0 4m4-5c-2 2 2 3 0 5m4-4c-2 2 2 2 0 4M3 21h14"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#run"><img src="mark.svg?v=4" width="32" height="32" alt="">AOP Lab</a>
+      <nav aria-label="Nội dung">
+        <a href="#run" aria-current="page">Thực hành</a>
+        <a href="#source">So sánh mã</a>
+        <a href="#concepts">Khái niệm</a>
+      </nav>
+      <button id="screen"><svg aria-hidden="true"><use href="#expand"/></svg><span>Trình chiếu</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="practice" aria-labelledby="heading">
+      <div class="page-title intro">
+        <div>
+          <h1 id="heading">Mượn sách với Spring AOP</h1>
+          <p class="input"><svg aria-hidden="true"><use href="#books"/></svg><span id="input">Đang tải dữ liệu…</span></p>
+        </div>
+        <div class="choices" role="group" aria-label="Tình huống mượn sách">
+          <button data-scenario="SUCCESS" aria-pressed="true">Thành công</button>
+          <button data-scenario="EMPTY" aria-pressed="false">Hết sách</button>
+          <button data-scenario="DENIED" aria-pressed="false">Thiếu quyền</button>
+        </div>
+      </div>
+      <p id="failure" role="alert" hidden></p>
+      <div id="workspace" class="workspace" hidden>
+        <section class="timeline" aria-labelledby="flow-title">
+          <div class="panel-head">
+            <h2 id="flow-title">Luồng thực thi</h2>
+            <div class="step-control">
+              <span id="progress"></span>
+              <button id="prev" aria-label="Bước trước" aria-keyshortcuts="Shift+ArrowLeft" title="Bước trước (Shift + ←)"><svg><use href="#left"/></svg></button>
+              <button id="next" aria-label="Bước sau" aria-keyshortcuts="Shift+ArrowRight" title="Bước sau (Shift + →)"><svg><use href="#right"/></svg></button>
+            </div>
+          </div>
+          <ol id="steps"></ol>
+        </section>
+        <section class="inspector" aria-label="Mã Java theo bước">
+          <div class="editor">
+            <div class="editor-head">
+              <h2><svg aria-hidden="true"><use href="#java"/></svg><span id="filename"></span></h2>
+              <div class="line-controls" role="group" aria-label="Phát lại từng dòng lệnh">
+                <button id="prev-line" aria-label="Dòng trước" aria-keyshortcuts="ArrowLeft" title="Dòng trước (←)"><svg><use href="#left"/></svg></button>
+                <span id="line-number"></span>
+                <button id="next-line" aria-label="Dòng tiếp theo" aria-keyshortcuts="ArrowRight" title="Dòng tiếp theo (→)"><svg><use href="#right"/></svg></button>
+              </div>
+              <button id="copy-code" aria-label="Sao chép đoạn mã" title="Sao chép đoạn mã"><svg><use href="#copy"/></svg></button>
+            </div>
+            <pre id="snippet" tabindex="0" aria-label="Đoạn mã của bước đã chọn"></pre>
+          </div>
+          <div class="comment" aria-live="polite" aria-atomic="true">
+            <h3 id="step-name"></h3>
+            <p id="explain"></p>
+          </div>
+        </section>
+        <div class="outcome" role="status" aria-atomic="true">
+          <h3><svg aria-hidden="true"><use id="out-icon" href="#tick"/></svg>Kết quả cuối</h3>
+          <span id="copies"></span>
+          <p id="result"></p>
+        </div>
+      </div>
+      <div class="transport" role="group" aria-label="Phát lại lượt mượn" data-state="loading">
+        <button id="run-demo" class="primary" disabled><svg aria-hidden="true"><use href="#play"/></svg><span>Chạy demo</span></button>
+        <label for="seek" id="position"></label>
+        <div class="seek">
+          <div class="track" aria-hidden="true"></div>
+          <input type="range" id="seek" min="1" value="1" aria-label="Chọn lệnh để xem lại">
+        </div>
+        <select id="speed" aria-label="Tốc độ phát lại" title="Tốc độ phát lại">
+          <option value="0.25">0,25×</option>
+          <option value="0.5">0,5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+      <div class="under" hidden>
+        <span><kbd>←</kbd> <kbd>→</kbd> Chuyển dòng</span>
+        <span><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd> Chuyển bước</span>
+        <a href="#source"><svg aria-hidden="true"><use href="#compare"/></svg>So sánh hai cách viết</a>
+      </div>
+    </section>
+    <section id="comparison" hidden>
+      <div class="page-title">
+        <h1>So sánh mã nguồn</h1>
+        <p>Cả hai phiên bản đều gọi <code>loan.checkout()</code>. Ai kiểm tra thẻ bạn đọc ở mỗi phiên bản?</p>
+      </div>
+      <div class="source-pair">
+        <section><h2>Viết trực tiếp</h2><p>Hàm <code>borrow()</code> tự kiểm tra quyền, ghi nhật ký và đo thời gian.</p>
+          <div class="editor" data-file="PlainLoanService"></div>
+        </section>
+        <section><h2>Dùng Spring AOP</h2><p>Spring gọi <code>LoanAspect</code> qua proxy. Hàm <code>borrow()</code> chỉ gọi <code>checkout()</code>.</p>
+          <div class="editor" data-file="AopLoanService"></div>
+          <details><summary><code>LoanAspect.java</code> Các lát cắt</summary><div class="editor" data-file="LoanAspect"></div></details>
+          <details><summary><code>Loan.java</code> Quy tắc mượn sách</summary><div class="editor" data-file="Loan"></div></details>
+        </section>
+      </div>
+      <section class="compare-log">
+        <h2>Nhật ký hai phiên bản</h2>
+        <p id="compare-input"></p>
+        <div id="compare-output"></div>
+        <p class="note">Thời gian đo bao gồm cả thao tác ghi nhật ký trong phạm vi đo. Một lượt chạy chưa đủ để kết luận cách nào nhanh hơn.</p>
+        <a class="back" href="#run">Đổi tình huống <svg><use href="#right"/></svg></a>
+      </section>
+    </section>
+    <section id="theory" hidden>
+      <div class="page-title">
+        <h1>Cơ chế của Spring AOP</h1>
+        <p>Trong lập trình hướng lát cắt (Aspect-Oriented Programming), bạn có thể viết riêng những việc nhiều chức năng cùng cần, chẳng hạn như đo thời gian.</p>
+      </div>
+      <div class="path">
+        <div><b>DemoController</b><span>Gửi yêu cầu mượn sách</span></div>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+        <div><b>Spring Proxy</b><span>Gọi các Advice phù hợp</span></div>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+        <div><b>AopLoanService</b><span>Chỉ chạy nếu đủ quyền</span></div>
+      </div>
+      <dl class="glossary">
+        <div><dt>Aspect</dt><dd>Lớp tập hợp các hành vi dùng chung và quy tắc áp dụng chúng. <code>LoanAspect</code> gom việc kiểm tra quyền, ghi nhật ký và đo thời gian để dễ quan sát.</dd></div>
+        <div><dt>Join point</dt><dd>Điểm thực thi mà AOP có thể can thiệp. Ở đây là một lần thực thi phương thức <code>AopLoanService.borrow(…)</code>.</dd></div>
+        <div><dt>Pointcut</dt><dd>Quy tắc chọn hàm cần áp dụng lát cắt. Ở đây, Spring chọn hàm mượn của bản AOP và đưa đối tượng <code>loan</code> cho các Advice.<code class="expression">execution(* vn.aoplab.AopLoanService.borrow(..)) &amp;&amp; args(loan)</code></dd></div>
+        <div><dt>Advice</dt><dd>Đoạn mã chạy tại thời điểm đã định. <code>@Before</code> kiểm tra quyền. <code>@AfterReturning</code> ghi kết quả thành công và <code>@AfterThrowing</code> ghi lỗi hết sách. <code>@After</code> ghi lúc thoát khối nghiệp vụ. <code>@Around</code> bao quanh chuỗi xử lý để đo thời gian.</dd></div>
+        <div><dt>Proxy</dt><dd>Đối tượng Spring tạo ra để nhận lời gọi thay cho dịch vụ. Controller nhận đối tượng này từ Spring. Trong cơ chế dùng proxy, nếu dịch vụ tự gọi phương thức qua <code>this</code>, lời gọi đó bỏ qua proxy.</dd></div>
+      </dl>
+      <p class="note">Đọc thêm trong tài liệu Spring về <a href="https://docs.spring.io/spring-framework/reference/6.2/core/aop/introduction-defn.html" target="_blank" rel="noopener">khái niệm AOP</a> và <a href="https://docs.spring.io/spring-framework/reference/core/aop/proxying.html" target="_blank" rel="noopener">cơ chế proxy</a>.</p>
+      <a class="back" href="#run">Quay lại thực hành <svg><use href="#right"/></svg></a>
+    </section>
+    <div id="notice" role="status"></div>
+  </main>
+</body>
+</html>
